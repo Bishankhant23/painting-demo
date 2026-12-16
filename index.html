@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER SOLIS — 3D Architectural Residence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed 3D WebGL Canvas -->
+  <canvas id="realHouseCanvas" aria-label="Interactive 3D architectural house gallery"></canvas>
+
+  <!-- Minimal Top Header -->
+  <header class="site-header">
+    <a href="#tv-welcome" class="brand" data-zone="0" aria-label="Atelier Solis Home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Atelier Solis</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <button type="button" class="nav-link is-active" data-zone="0">Welcome</button>
+      <button type="button" class="nav-link" data-zone="1">About Us</button>
+      <button type="button" class="nav-link" data-zone="2">Contact Us</button>
+      <button type="button" class="nav-link nav-explore" data-zone="3">House Tour &rarr;</button>
+    </nav>
+
+    <div class="header-right">
+      <span class="room-badge" id="roomBadge">01 &bull; Welcome</span>
+    </div>
+  </header>
+
+  <!-- Right-Side Progress Rail -->
+  <aside class="room-rail" aria-label="Experience progress navigation">
+    <button type="button" class="rail-step is-active" data-target="0">
+      <span class="rail-dot"></span>
+      <span class="rail-label">01 Welcome</span>
+    </button>
+    <button type="button" class="rail-step" data-target="1">
+      <span class="rail-dot"></span>
+      <span class="rail-label">02 About Us</span>
+    </button>
+    <button type="button" class="rail-step" data-target="2">
+      <span class="rail-dot"></span>
+      <span class="rail-label">03 Contact</span>
+    </button>
+    <button type="button" class="rail-step" data-target="3">
+      <span class="rail-dot"></span>
+      <span class="rail-label">04 Living Salon</span>
+    </button>
+    <button type="button" class="rail-step" data-target="4">
+      <span class="rail-dot"></span>
+      <span class="rail-label">05 Dining Hall</span>
+    </button>
+    <button type="button" class="rail-step" data-target="5">
+      <span class="rail-dot"></span>
+      <span class="rail-label">06 Oak Study</span>
+    </button>
+  </aside>
+
+  <!-- Subtle Scroll Cue -->
+  <div class="scroll-cue" id="scrollCue">
+    <span>Scroll to browse screen &amp; walk inside</span>
+    <span class="scroll-line" aria-hidden="true"></span>
+  </div>
+
+  <!-- Clean Scroll Zones: First 3 scroll the TV webpage, next 3 walk through the house -->
+  <main class="scroll-track" id="scrollTrack" aria-hidden="true">
+    <section class="scroll-zone" id="tv-welcome" data-zone-idx="0"></section>
+    <section class="scroll-zone" id="tv-about" data-zone-idx="1"></section>
+    <section class="scroll-zone" id="tv-contact" data-zone-idx="2"></section>
+    <section class="scroll-zone" id="room-living" data-zone-idx="3"></section>
+    <section class="scroll-zone" id="room-dining" data-zone-idx="4"></section>
+    <section class="scroll-zone" id="room-study" data-zone-idx="5"></section>
+  </main>
+
+  <script src="assets/paintings-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
